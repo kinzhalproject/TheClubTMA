@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+FRONTEND/node_modules/
+BACKEND/node_modules/
+
+# Build output
+FRONTEND/build/
+
+# Environment variables (secrets)
+.env
+.env.local
+.env.production
+.env.development.local
+.env.test.local
+.env.production.local
+FRONTEND/.env
+FRONTEND/.env.local
+FRONTEND/.env.production
+BACKEND/.env
+
+# Uploaded files (user content, not source)
+BACKEND/public/uploads/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Mocks (dev only)
+FRONTEND/src/mocks/

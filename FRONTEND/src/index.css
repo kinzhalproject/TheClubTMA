@@ -1,0 +1,236 @@
+/* src/index.css — Club 500 · Gold & Dark Premium Theme */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+html, body {
+  background-color: #080a0e !important;
+  color-scheme: dark only !important;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #080a0e;
+  color: #f0ede8;
+  min-height: 100vh;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #080a0e;
+  position: relative;
+}
+
+/* Ambient gold gradient overlay */
+#root::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    radial-gradient(ellipse at 15% 0%,   rgba(201,151,58,0.09)  0%, transparent 55%),
+    radial-gradient(ellipse at 85% 100%, rgba(79,142,247,0.06)  0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+html, body, #root {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 151, 58, 0.35);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 151, 58, 0.6);
+}
+
+/* ===== CALENDAR — GOLD DARK ===== */
+.club-calendar.react-calendar {
+  background: #0f1117;
+  border: 1px solid rgba(201, 151, 58, 0.22);
+  border-radius: 16px;
+  color: #f0ede8;
+  font-family: 'Inter', sans-serif;
+  padding: 8px;
+}
+
+.club-calendar .react-calendar__navigation button {
+  color: #e8be6d;
+  background: none;
+  font-weight: 700;
+  border-radius: 10px;
+  min-width: 44px;
+  transition: all 0.2s;
+}
+
+.club-calendar .react-calendar__navigation button:hover {
+  background: rgba(201, 151, 58, 0.14);
+}
+
+.club-calendar .react-calendar__tile {
+  color: #f0ede8;
+  border-radius: 10px;
+  transition: all 0.2s;
+  padding: 10px 6px;
+}
+
+.club-calendar .react-calendar__tile:hover {
+  background: rgba(201, 151, 58, 0.14);
+}
+
+.club-calendar .react-calendar__tile--active {
+  background: linear-gradient(135deg, #c9973a, #a07828) !important;
+  color: #080a0e !important;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(201, 151, 58, 0.38);
+}
+
+.club-calendar .react-calendar__tile--now {
+  background: rgba(201, 151, 58, 0.13);
+  border: 1px solid rgba(201, 151, 58, 0.38);
+  color: #e8be6d;
+  font-weight: 600;
+}
+
+.club-calendar .react-calendar__month-view__weekdays {
+  color: #5a6070;
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.club-calendar .react-calendar__month-view__weekdays abbr {
+  text-decoration: none;
+}
+
+/* ===== GLASSMORPHISM CARD ===== */
+.glass-card {
+  background: rgba(15, 17, 23, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(201, 151, 58, 0.09);
+  border-radius: 20px;
+}
+
+/* ===== GRADIENT TEXT ===== */
+.gradient-text-gold {
+  background: linear-gradient(135deg, #e8be6d 0%, #c9973a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-blue {
+  background: linear-gradient(135deg, #7eb3ff 0%, #4f8ef7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===== SHIMMER TEXT ===== */
+@keyframes shimmer-gold {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+.text-shimmer-gold {
+  background: linear-gradient(
+    90deg,
+    #a07828 0%,
+    #e8be6d 28%,
+    #fff8ee 48%,
+    #e8be6d 68%,
+    #a07828 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer-gold 4s linear infinite;
+}
+
+/* ===== GLOW EFFECTS ===== */
+.glow-gold {
+  box-shadow: 0 0 20px rgba(201, 151, 58, 0.38), 0 0 40px rgba(201, 151, 58, 0.10);
+}
+
+.glow-blue {
+  box-shadow: 0 0 20px rgba(79, 142, 247, 0.38), 0 0 40px rgba(79, 142, 247, 0.10);
+}
+
+/* ===== BADGE LIVE ===== */
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 8px rgba(201, 151, 58, 0.45); }
+  50%       { box-shadow: 0 0 16px rgba(201, 151, 58, 0.85); }
+}
+
+.badge-live {
+  animation: pulse-gold 2s ease-in-out infinite;
+}
+
+/* ===== BOTTOM SAFE AREA ===== */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* iOS fix */
+@supports (-webkit-touch-callout: none) {
+  html, body {
+    background-color: #080a0e !important;
+    color-scheme: dark only !important;
+  }
+
+  input, select, textarea {
+    font-size: 16px !important;
+    background-color: rgba(255, 255, 255, 0.03) !important;
+    color: #f0ede8 !important;
+  }
+}
+
+/* Disable zoom */
+input, select, textarea {
+  font-size: 16px !important;
+}
+
+/* ===== SLIDE UP ANIMATION ===== */
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s ease-out;
+}
+
+/* ===== FADE IN ===== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* ===== CARD ENTER ===== */
+@keyframes cardEnter {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+.animate-card-enter {
+  animation: cardEnter 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
